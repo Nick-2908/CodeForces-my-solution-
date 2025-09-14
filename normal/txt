@@ -1,0 +1,76 @@
+import java.util.*;
+
+public class letterHome{
+    public static int findSteps(Scanner sc){
+        int n=sc.nextInt();
+        int s=sc.nextInt();
+        int []a=new int[n];
+        for(int i=0;i<n;i++){
+            int temp=sc.nextInt();
+            a[i]=temp;
+        }
+
+        if(n==1 && s==1){
+            return 1;
+        }
+        //move to nearest number 
+        //1 2 3 10 and s=3 if(a[s-1]-a[s-2]<a[s]-a[s-1]){move to s-- and step=difference between a[s-1]-a[s-2]}//while(count!=n-1)
+        //if n==s or s==1 there is only one option to go front or back
+
+        int steps=0;
+        int count=0;
+        if(s==1){
+            int i=0;
+            while(i<n-1){
+                steps+=a[i+1]-a[i];
+                i++;
+            }
+            
+        }
+        if(s==n){
+            int i=n-1;
+            while(i>0){
+                steps+=a[i]-a[i-1];
+                i--;
+            }
+            
+                    }
+        if(n!=s || s==1){
+            int i=s-1;
+            while(i>0 || i<n){
+                //left side nearer
+                if(a[i]-a[i-1]<a[i+1]-a[i]){
+                    steps+=a[i]-a[i-1];
+                    a.remove(i);
+                    i--;
+                }else{
+                    steps+=a[i+1]-a[i];
+                    i++;
+                }
+            }
+        }
+        return steps;
+    }
+    public static void main(String args[]){
+        Scanner sc=new Scanner(System.in);
+        int t=sc.nextInt();
+
+        while(t-->0){
+            System.out.println(findSteps(sc));
+        }
+    }
+}
+
+
+
+//final code
+if(x>y && a%2==0){
+                    a=a^1;
+                    min+=y;
+                }if(y>x && a%2==0){
+                    a=a+1;
+                    min+=x;
+                }if(a%2!=0){
+                    a=a+1;
+                    min+=x;
+                }

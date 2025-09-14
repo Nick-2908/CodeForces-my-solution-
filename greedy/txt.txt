@@ -1,0 +1,28 @@
+
+       //priority is to kill one which is in range atlast kill others which are greater than weight
+
+       int i=len-1;
+       //killing in range
+       while(i>=0){
+        if(a.get(i)<=c){
+            a.remove(i);
+            a.replaceAll(x -> x * 2);
+        }
+        i--;
+       }
+        return a.size();
+
+        int count = 0;
+        int zeroCount = 0;
+
+        for (int i = 0; i < n; i++) {
+            if (arr[i] == 0) {
+                zeroCount++;
+                if (zeroCount == k) { // Found k consecutive zeros
+                    count++;
+                    zeroCount = 0; // reset for non-overlapping
+                }
+            } else {
+                zeroCount = 0; // reset if a non-zero found
+            }
+        }
